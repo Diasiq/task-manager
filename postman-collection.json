@@ -1,0 +1,252 @@
+{
+  "info": {
+    "name": "Task Manager API",
+    "description": "Complete API collection for Task Manager application",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"email\": \"test@example.com\",\n  \"password\": \"securepass123\",\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\"\n}"
+            },
+            "url": {"raw": "http://localhost:8000/api/auth/register/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "auth", "register", ""]}
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"securepass123\"\n}"
+            },
+            "url": {"raw": "http://localhost:8000/api/auth/login/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "auth", "login", ""]}
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "url": {"raw": "http://localhost:8000/api/auth/profile/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "auth", "profile", ""]}
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "url": {"raw": "http://localhost:8000/api/auth/logout/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "auth", "logout", ""]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "url": {"raw": "http://localhost:8000/api/projects/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "projects", ""]}
+          }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Website Redesign\",\n  \"description\": \"Redesign the company website with modern UI/UX\"\n}"
+            },
+            "url": {"raw": "http://localhost:8000/api/projects/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "projects", ""]}
+          }
+        },
+        {
+          "name": "Get Project Detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "url": {"raw": "http://localhost:8000/api/projects/1/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "projects", "1", ""]}
+          }
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Website Redesign v2.0\",\n  \"description\": \"Complete redesign with modern technologies\"\n}"
+            },
+            "url": {"raw": "http://localhost:8000/api/projects/1/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "projects", "1", ""]}
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "url": {"raw": "http://localhost:8000/api/projects/1/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "projects", "1", ""]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "List Tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "url": {"raw": "http://localhost:8000/api/tasks/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "tasks", ""]}
+          }
+        },
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Design Homepage\",\n  \"description\": \"Create mockups and design for the homepage\",\n  \"status\": \"todo\",\n  \"priority\": \"high\",\n  \"project_id\": 1,\n  \"category_id\": null,\n  \"assigned_to_id\": null\n}"
+            },
+            "url": {"raw": "http://localhost:8000/api/tasks/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "tasks", ""]}
+          }
+        },
+        {
+          "name": "Get Task Detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "url": {"raw": "http://localhost:8000/api/tasks/1/detail/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "tasks", "1", "detail", ""]}
+          }
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Design Homepage\",\n  \"description\": \"Create mockups and design for the homepage\",\n  \"status\": \"in_progress\",\n  \"priority\": \"high\",\n  \"project_id\": 1\n}"
+            },
+            "url": {"raw": "http://localhost:8000/api/tasks/1/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "tasks", "1", ""]}
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "url": {"raw": "http://localhost:8000/api/tasks/1/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "tasks", "1", ""]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Task Comments",
+      "item": [
+        {
+          "name": "Get Task Comments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "url": {"raw": "http://localhost:8000/api/tasks/1/comments/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "tasks", "1", "comments", ""]}
+          }
+        },
+        {
+          "name": "Add Comment to Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Great work on the design! Let's proceed with the next phase.\"\n}"
+            },
+            "url": {"raw": "http://localhost:8000/api/tasks/1/comments/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "tasks", "1", "comments", ""]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "url": {"raw": "http://localhost:8000/api/categories/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "categories", ""]}
+          }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{access_token}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Design\",\n  \"description\": \"Design related tasks\",\n  \"color\": \"#3498db\"\n}"
+            },
+            "url": {"raw": "http://localhost:8000/api/categories/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "categories", ""]}
+          }
+        }
+      ]
+    }
+  ]
+}
